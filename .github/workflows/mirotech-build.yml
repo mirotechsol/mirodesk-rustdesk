@@ -1,7 +1,7 @@
-name: Mirotech Windows build
+name: MiroDesk Windows build
 
 # Mirotech (MiroDesk) branded RustDesk for Windows x64: Hebrew UI, Mirotech logo, our server and key built in
-# (res/mirotech.json). Every push to master publishes the release "mirotech" with Mirotech-Setup.exe / .msi.
+# (res/mirotech.json). Every push to master publishes the release "mirotech" with MiroDesk-Setup.exe / .msi.
 on:
   push:
     branches: [master]
@@ -572,9 +572,9 @@ jobs:
         shell: bash
         run: |
           cd SignOutput
-          cp rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe Mirotech-Setup.exe
-          cp rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.msi Mirotech-Setup.msi || true
-          sha256sum Mirotech-Setup.exe | cut -d' ' -f1 > Mirotech-Setup.exe.sha256
+          cp rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe MiroDesk-Setup.exe
+          cp rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.msi MiroDesk-Setup.msi || true
+          sha256sum MiroDesk-Setup.exe | cut -d' ' -f1 > MiroDesk-Setup.exe.sha256
           ls -la
 
       - name: Publish Release
@@ -584,10 +584,10 @@ jobs:
           prerelease: false
           make_latest: true
           tag_name: ${{ env.TAG_NAME }}
-          name: Mirotech remote support (Windows)
+          name: MiroDesk by Mirotech Solutions (Windows)
           files: |
-            ./SignOutput/Mirotech-Setup.exe
-            ./SignOutput/Mirotech-Setup.msi
-            ./SignOutput/Mirotech-Setup.exe.sha256
+            ./SignOutput/MiroDesk-Setup.exe
+            ./SignOutput/MiroDesk-Setup.msi
+            ./SignOutput/MiroDesk-Setup.exe.sha256
 
   # The fallback for the flutter version, we use Sciter for 32bit Windows.
