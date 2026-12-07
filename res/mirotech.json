@@ -1,0 +1,17 @@
+{
+  "app-name": "Mirotech",
+  "override-settings": {
+    "custom-rendezvous-server": "129.159.132.162",
+    "relay-server": "129.159.132.162",
+    "key": "y8T3Fj04uZjXjblS06FvMR0JQUfoAlMiAGpQnhDclCs=",
+    "lang": "he",
+    "enable-check-update": "N",
+    "allow-auto-update": "N",
+    "hide-server-settings": "Y",
+    "hide-proxy-settings": "Y",
+    "hide-websocket-settings": "Y"
+  },
+  "default-settings": {
+    "theme": "light"
+  }
+}

@@ -1,9 +1,7 @@
 name: Flutter Nightly Build
 
 on:
-  schedule:
-    # schedule build every night
-    - cron: "0 0 * * *"
+  # Mirotech fork: upstream automation runs only by hand (our build is mirotech-build.yml)
   workflow_dispatch:
 
 jobs:

@@ -1,3 +1,7 @@
+> **Mirotech build.** This fork builds "Mirotech" remote support for Mirotech Solutions (Hebrew UI, Mirotech logo, our own
+> server and key built in from `res/mirotech.json`, see `load_mirotech_config` in `src/common.rs`). It is RustDesk,
+> licensed under AGPL-3.0; the complete source of every Mirotech build is this repository. Builds: `.github/workflows/mirotech-build.yml`.
+
 <p align="center">
   <img src="res/logo-header.svg" alt="RustDesk - Your remote desktop"><br>
   <a href="#raw-steps-to-build">Build</a> •

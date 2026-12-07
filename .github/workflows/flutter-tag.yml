@@ -1,13 +1,8 @@
 name: Flutter Tag Build
 
 on:
+  # Mirotech fork: upstream automation runs only by hand (our build is mirotech-build.yml)
   workflow_dispatch:
-  push:
-    tags:
-      - 'v[0-9]+.[0-9]+.[0-9]+'
-      - '[0-9]+.[0-9]+.[0-9]+'
-      - 'v[0-9]+.[0-9]+.[0-9]+-[0-9]+'
-      - '[0-9]+.[0-9]+.[0-9]+-[0-9]+'
 
 jobs:
   run-flutter-tag-build:

@@ -1,21 +1,8 @@
 name: Full Flutter CI
 
 on:
+  # Mirotech fork: upstream automation runs only by hand (our build is mirotech-build.yml)
   workflow_dispatch:
-  pull_request:
-    paths-ignore:
-    - "docs/**"
-    - "README.md"
-  push:
-    branches:
-      - master
-    paths-ignore:
-      - ".github/**"
-      - "docs/**"
-      - "README.md"
-      - "res/**"
-      - "appimage/**"
-      - "flatpak/**"
 
 jobs:
   run-ci:
