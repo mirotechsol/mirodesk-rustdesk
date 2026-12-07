@@ -73,7 +73,9 @@ env:
   PUBLISH_UPDATE_METADATA: "false"
   SIGN_BASE_URL: "${{ secrets.SIGN_BASE_URL }}-2"
 
-# Builds that publish (upload-artifact: nightly and tags) neither restore nor save a cache: the
+# MiroDesk fork: unlike upstream, our builds DO use the caches (vcpkg binaries, Rust target/, Flutter SDK + pub,
+# bridge) so a rebuild takes ~15-20 minutes instead of ~45. Only this repository's own master runs write them.
+# Upstream note, kept for reference: Builds that publish (upload-artifact: nightly and tags) neither restore nor save a cache: the
 # vcpkg binary, run-vcpkg, run-on-arch image and bridge caches are skipped there, and so is exporting
 # the cache token to the build steps. Other workflow runs can write those caches, so a published
 # binary must not be built from one. CI runs keep them. There is no rust-cache here: its ~2 GB
@@ -119,7 +121,7 @@ jobs:
     needs: [validate-update-metadata-keys]
     uses: ./.github/workflows/bridge.yml
     with:
-      use-cache: false
+      use-cache: true
 
   build-RustDeskTempTopMostWindow:
     needs: [validate-update-metadata-keys]
@@ -159,7 +161,6 @@ jobs:
             }
     steps:
       - name: Export GitHub Actions cache environment variables
-        if: false
         uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410 # v6
         with:
           script: |
@@ -197,6 +198,7 @@ jobs:
           channel: "stable"
           flutter-version: ${{ matrix.job.arch == 'aarch64' && env.FLUTTER_WINDOWS_ARM_VERSION || env.FLUTTER_VERSION }}
           architecture: x64
+          cache: true
 
       - name: Force arm64 Dart SDK + engine
         # The x64 SDK subosito installs bundles an x64 Dart with a matching engine-dart-sdk.stamp,
@@ -277,6 +279,15 @@ jobs:
           targets: ${{ matrix.job.target }}
           components: "rustfmt"
 
+      # MiroDesk: cache the Rust build (target/) between runs, so a change to the logo or a config doesn't rebuild everything
+      - name: Rust build cache
+        uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+        with:
+          prefix-key: "mirodesk-v1"
+          key: ${{ matrix.job.target }}
+          cache-on-failure: true
+          save-if: ${{ github.ref == 'refs/heads/master' }}
+
       - name: Setup vcpkg with Github Actions binary cache
         uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2 # v11
         with:
@@ -286,7 +297,6 @@ jobs:
 
       - name: Restore vcpkg binary cache
         id: vcpkg-cache
-        if: false
         uses: ./.github/actions/vcpkg-cache-restore
         with:
           name: ${{ matrix.job.target }}
@@ -313,7 +323,7 @@ jobs:
         shell: bash
 
       - name: Save vcpkg binary cache
-        if: ${{ false && github.ref == 'refs/heads/master' }}
+        if: ${{ github.ref == 'refs/heads/master' }}
         uses: ./.github/actions/vcpkg-cache-save
         with:
           name: ${{ matrix.job.target }}
