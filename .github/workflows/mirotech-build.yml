@@ -255,7 +255,12 @@ jobs:
           cp .github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff $(dirname $(dirname $(which flutter)))
           cd $(dirname $(dirname $(which flutter)))
           if [[ "3.24.5" == ${{env.FLUTTER_VERSION}} ]]; then
-            git apply flutter_3.24.4_dropdown_menu_enableFilter.diff
+            # The Flutter SDK comes from the build cache and may already carry the patch.
+            if git apply --reverse --check flutter_3.24.4_dropdown_menu_enableFilter.diff 2>/dev/null; then
+              echo "dropdown patch already applied"
+            else
+              git apply flutter_3.24.4_dropdown_menu_enableFilter.diff
+            fi
           fi
 
       - name: Patch RustDesk sources for Flutter 3.44 (arm64)
